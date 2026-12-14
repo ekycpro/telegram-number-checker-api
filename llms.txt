@@ -1,5 +1,5 @@
 # eKYC Pro Telegram Checker API
-> Official integration context, verified against the live product page at https://ekycpro.com/tools/telegram.
+The eKYC Pro Telegram Checker API accepts an E.164 phone number and returns a synchronous JSON response. The `banned` field can be true, false or null. Only true confirms a ban. A null value means the ban status is unknown.
 
 ## Canonical resources
 - [telegram](https://docs.ekycpro.com/telegram-number-checker)
@@ -12,11 +12,11 @@
 - Current prices are not embedded; use the official pricing page.
 
 ## Products
-- `telegram`: Telegram Checker · input `phone` · fields: id, identifier, registered, billed, cost, cost_usd
+- `telegram`: Telegram Checker · input `phone` · fields: id, identifier, registered, billed, cost, cost_usd, banned
 
 ## Safety
 - Process only identifiers you are authorized to verify.
 - Do not expose API keys in browser code or commit secrets.
-- An undetermined result is not a confirmed negative.
+- A NOT_FOUND response is inconclusive and unbilled. Do not count it as a negative result.
 
-Last reviewed: 2026-08-18.
+Last reviewed: 2026-12-14.
